@@ -261,39 +261,25 @@ const server = express();
  */
 const logger = pino();
 
-/**
- * Middleware that logs incoming request details.
- *
- * @returns Express request handler
- */
-const logHandler = (): RequestHandler => {
-  return async (req, _res, next) => {
-    logger.info({
-      req: {
-        method: req.method,
-        url: req.url,
-        headers: req.headers,
-        params: req.params,
-        query: req.query,
-        body: req.body,
-      },
-    }, 'Request');
+const logHandler: RequestHandler = async (req, _res, next) => {
+  logger.info({
+    req: {
+      method: req.method,
+      url: req.url,
+      headers: req.headers,
+      params: req.params,
+      query: req.query,
+      body: req.body,
+    },
+  }, 'Request');
 
-    next();
-  };
+  next();
 };
 
-/**
- * Middleware that sets the X-Powered-By header.
- *
- * @returns Express request handler
- */
-const defaultHandler = (): RequestHandler => {
-  return async (_req, res, next) => {
-    res.header('X-Powered-By', 'amesio.com');
+const defaultHandler: RequestHandler = async (_req, res, next) => {
+  res.header('X-Powered-By', 'amesio.com');
 
-    next();
-  };
+  next();
 };
 
 /**
@@ -339,18 +325,14 @@ const handleMockResponse = (route: MockRoute, req: Request, res: Response): void
   }
 };
 
-// middleware
-
 server.use(cors());
 server.use(compression());
 server.use(bodyParser.json());
 server.use(bodyParser.urlencoded({
   extended: true,
 }));
-server.use(logHandler());
-server.use(defaultHandler());
-
-// routes
+server.use(logHandler);
+server.use(defaultHandler);
 
 /**
  * Returns route coverage statistics.
@@ -406,34 +388,44 @@ const sortedRoutes = [
   return 0;
 });
 
+const routeGroups = new Map<string, MockRoute[]>();
+for (const route of sortedRoutes) {
+  const key = `${route.method}:${route.path}`;
+  const group = routeGroups.get(key) ?? [];
+  group.push(route);
+  routeGroups.set(key, group);
+}
+
 for (const route of sortedRoutes) {
   const existingRouteKey = `${route.method}:${route.path}`;
-  const isDuplicate = sortedRoutes.filter((r) => `${r.method}:${r.path}` === existingRouteKey).length > 1;
+  const group = routeGroups.get(existingRouteKey)!;
 
-  if (isDuplicate) {
+  if (group.length > 1) {
     // For duplicate method+path combos, register once and handle all matching operationIds
-    const duplicates = sortedRoutes.filter((r) => `${r.method}:${r.path}` === existingRouteKey);
-    const isFirst = duplicates[0].operationId === route.operationId;
+    const isFirst = group[0].operationId === route.operationId;
 
     if (!isFirst) {
-      // Skip — already registered by the first duplicate
       continue;
     }
 
     server[route.method](route.path, (req, res) => {
-      // Increment coverage for ALL routes sharing this path
-      for (const dup of duplicates) {
-        const entry = coverage.get(dup.operationId);
-        if (entry) {
-          entry.callCount++;
+      const mockResponseName = req.header(MOCK_RESPONSE_HEADER);
+      const targetRoute = mockResponseName
+        ? group.find((d) => d.errors.some((e: any) => e.statusName === mockResponseName)) || route
+        : route;
+
+      /*
+       * Increment coverage for non-target duplicates sharing this path;
+       * handleMockResponse increments targetRoute.
+       */
+      for (const dup of group) {
+        if (dup.operationId !== targetRoute.operationId) {
+          const entry = coverage.get(dup.operationId);
+          if (entry) {
+            entry.callCount++;
+          }
         }
       }
-
-      // Use the first route's config for the response
-      const mockResponseName = req.header('X-Mock-Response-Name');
-      const targetRoute = mockResponseName
-        ? duplicates.find((d) => d.errors.some((e: any) => e.statusName === mockResponseName)) || route
-        : route;
 
       handleMockResponse(targetRoute, req, res);
     });
@@ -454,25 +446,18 @@ server.all('*', (_req, res) => {
   });
 });
 
-/**
- * Express error handler that logs errors and returns 500.
- *
- * @returns Express error request handler
- */
-const errorHandler = (): ErrorRequestHandler => {
-  return async (err, _req, res, _next) => {
-    logger.error({
-      err,
-    }, 'Internal Server Error');
+const errorHandler: ErrorRequestHandler = async (err, _req, res, _next) => {
+  logger.error({
+    err,
+  }, 'Internal Server Error');
 
-    res.status(500);
-    res.json({
-      error: 'Internal Server Error',
-    });
-  };
+  res.status(500);
+  res.json({
+    error: 'Internal Server Error',
+  });
 };
 
-server.use(errorHandler());
+server.use(errorHandler);
 
 /**
  * Starts the mock server on the configured port.
