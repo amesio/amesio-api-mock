@@ -1,0 +1,22 @@
+{
+  "artifact": "public",
+  "port": 3003,
+  "count": 3,
+  "routes": [
+    {
+      "operationId": "client.v1.events.createEvent",
+      "method": "POST",
+      "path": "/v1/events"
+    },
+    {
+      "operationId": "client.v1.events.createEventInvite",
+      "method": "POST",
+      "path": "/v1/events/{eventId}/invites"
+    },
+    {
+      "operationId": "client.v1.users.whoAmI",
+      "method": "GET",
+      "path": "/v1/auth/whoami"
+    }
+  ]
+}

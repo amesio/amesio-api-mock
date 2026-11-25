@@ -67,6 +67,15 @@ type MockCoverageEntry = {
 const PORT = Number(process.env.MOCK_SERVER_PORT || 3003);
 
 /**
+ * Interface the server binds, configurable via MOCK_SERVER_HOST. Loopback by
+ * default: run on a laptop, a mock answering every route with canned success
+ * should not be reachable from the rest of the network. The container image
+ * sets 0.0.0.0, because inside its own network namespace loopback is
+ * unreachable from the published port.
+ */
+const HOST = process.env.MOCK_SERVER_HOST || '127.0.0.1';
+
+/**
  * Header name used to force a specific mock response by status name.
  */
 const MOCK_RESPONSE_HEADER = 'X-Mock-Response-Name';
@@ -76,155 +85,217 @@ const MOCK_RESPONSE_HEADER = 'X-Mock-Response-Name';
  */
 const routes: MockRoute[] = [
   {
-    operationId: 'v1-events-create-event',
+    operationId: 'client.v1.events.createEvent',
     method: 'post',
     path: '/v1/events',
     errors: [
       {
-        statusCode: 500,
-        statusName: 'InternalServerError',
-        body: {
-          kind: 'error',
-        },
-      },
-      {
         statusCode: 400,
         statusName: 'BadRequest',
         body: {
-          kind: 'error',
-          details: {},
-        },
-      },
-      {
-        statusCode: 403,
-        statusName: 'Forbidden',
-        body: {
-          kind: 'error',
-        },
-      },
-      {
-        statusCode: 404,
-        statusName: 'NotFound',
-        body: {
-          kind: 'error',
-        },
+  "kind": "error",
+  "code": "BadRequest"
+},
       },
       {
         statusCode: 401,
         statusName: 'Unauthorized',
         body: {
-          kind: 'error',
-        },
-      },
-    ],
-    success: {
-      statusCode: 201,
-      statusName: 'Created',
-      body: {},
-    },
-  },
-  {
-    operationId: 'v1-events-create-event-invite',
-    method: 'post',
-    path: '/v1/events/:eventId/invites',
-    errors: [
-      {
-        statusCode: 500,
-        statusName: 'InternalServerError',
-        body: {
-          kind: 'error',
-        },
-      },
-      {
-        statusCode: 400,
-        statusName: 'BadRequest',
-        body: {
-          kind: 'error',
-          details: {},
-        },
+  "kind": "error",
+  "code": "Unauthorized"
+},
       },
       {
         statusCode: 403,
         statusName: 'Forbidden',
         body: {
-          kind: 'error',
-        },
+  "kind": "error",
+  "code": "Forbidden"
+},
       },
       {
         statusCode: 404,
         statusName: 'NotFound',
         body: {
-          kind: 'error',
-        },
+  "kind": "error",
+  "code": "NotFound"
+},
       },
-      {
-        statusCode: 401,
-        statusName: 'Unauthorized',
-        body: {
-          kind: 'error',
-        },
-      },
-    ],
-    success: {
-      statusCode: 201,
-      statusName: 'Created',
-      body: {},
-    },
-  },
-  {
-    operationId: 'v1-users-whoami',
-    method: 'get',
-    path: '/v1/whoami',
-    errors: [
       {
         statusCode: 500,
         statusName: 'InternalServerError',
         body: {
-          kind: 'error',
-        },
-      },
-      {
-        statusCode: 400,
-        statusName: 'BadRequest',
-        body: {
-          kind: 'error',
-          details: {},
-        },
-      },
-      {
-        statusCode: 403,
-        statusName: 'Forbidden',
-        body: {
-          kind: 'error',
-        },
-      },
-      {
-        statusCode: 404,
-        statusName: 'NotFound',
-        body: {
-          kind: 'error',
-        },
-      },
-      {
-        statusCode: 401,
-        statusName: 'Unauthorized',
-        body: {
-          kind: 'error',
-        },
+  "kind": "error",
+  "code": "InternalServerError"
+},
       },
     ],
     success: {
       statusCode: 200,
       statusName: 'OK',
       body: {
-        kind: 'user',
-        id: '8e64b84a-10d0-461b-a964-eb0dd56eae59',
-        createdAt: 605_660_400_000,
-        updatedAt: 1_097_013_600_000,
-        deletedAt: null,
-        name: 'John Doe',
-        email: 'user@example.com',
+  "kind": "event",
+  "id": "33c026bb-7141-4acf-b732-b4c36ddc095d",
+  "title": "Spring Networking Meetup",
+  "description": "A networking meetup for local founders and engineers. Coffee and snacks provided.",
+  "eventMode": "standard",
+  "eventType": "meetup",
+  "startAt": "2025-04-01T09:00:00Z",
+  "endAt": "2025-04-01T10:00:00Z",
+  "timezone": "America/New_York",
+  "visibility": "public",
+  "status": "published",
+  "maxParticipants": 30,
+  "location": "The Hub, 123 Main St, New York, NY",
+  "locationLat": 40.7128,
+  "locationLng": -74.006,
+  "organizerId": "4d5e6f7a-8b9c-4d0e-af1b-2c3d4e5f6a7b",
+  "goingCount": 12,
+  "slug": "spring-networking-meetup",
+  "pageViewCount": 248,
+  "coverImageUrl": "https://cdn.amesio.com/events/spring-networking-meetup/cover.jpg",
+  "ogCardUrl": "https://cdn.amesio.com/events/spring-networking-meetup/og-card.png",
+  "moderationStatus": "approved",
+  "createdAt": 1740787200000,
+  "updatedAt": 1741392000000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.events.createEventInvite',
+    method: 'post',
+    path: '/v1/events/:eventId/invites',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
       },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "5a6b7c8d-9e0f-4a1b-8c2d-3e4f5a6b7c8d",
+  "eventId": "33c026bb-7141-4acf-b732-b4c36ddc095d",
+  "invitedBy": "4d5e6f7a-8b9c-4d0e-af1b-2c3d4e5f6a7b",
+  "role": "participant",
+  "method": "email",
+  "status": "pending",
+  "createdAt": 1740787200000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.users.whoAmI',
+    method: 'get',
+    path: '/v1/auth/whoami',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "user",
+  "id": "8e64b84a-10d0-461b-a964-eb0dd56eae59",
+  "name": "John Doe",
+  "email": "user@example.com",
+  "avatarUrl": "https://cdn.amesio.com/avatars/V1StGXR8_Z5jdHi6B-myT.webp",
+  "avatarConfig": {
+    "type": "avatar",
+    "config": {
+      "skin": "pale",
+      "top": "shortFlat",
+      "hairColor": "blonde",
+      "clothing": "shirtCrewNeck",
+      "eyes": "default",
+      "eyebrows": "defaultNatural",
+      "mouth": "default",
+      "backgroundColor": "#E5E5E5"
+    }
+  },
+  "avatarReview": {
+    "status": "pending",
+    "submittedAt": "2026-09-23T10:30:00.000Z",
+    "decidedAt": null,
+    "previewUrl": null
+  }
+},
     },
   },
 ];
@@ -244,7 +315,7 @@ const coverage = new Map<string, MockCoverageEntry>(
       path: route.path,
       callCount: 0,
     },
-  ])
+  ]),
 );
 
 /*
@@ -261,15 +332,15 @@ const server = express();
  */
 const logger = pino();
 
+// Method and path only. Headers carry the caller's bearer token and cookies,
+// query strings can carry tokens, and bodies whatever the caller typed
+// (passwords included): SDK tests and local clients point real credentials at
+// this server, and the log outlives the run.
 const logHandler: RequestHandler = async (req, _res, next) => {
   logger.info({
     req: {
       method: req.method,
-      url: req.url,
-      headers: req.headers,
-      params: req.params,
-      query: req.query,
-      body: req.body,
+      path: req.path,
     },
   }, 'Request');
 
@@ -338,9 +409,7 @@ server.use(defaultHandler);
  * Returns route coverage statistics.
  */
 server.get('/_coverage', (_req, res) => {
-  const entries = [
-    ...coverage.values(),
-  ];
+  const entries = [...coverage.values()];
   const total = entries.length;
   const called = entries.filter((entry) => entry.callCount > 0).length;
   const uncalled = entries.filter((entry) => entry.callCount === 0);
@@ -370,9 +439,7 @@ server.post('/_coverage/reset', (_req, res) => {
  * Sort routes so static paths are registered before parameterized paths.
  * This prevents Express from matching `/users/search` against `/users/:userId`.
  */
-const sortedRoutes = [
-  ...routes,
-].sort((a, b) => {
+const sortedRoutes = [...routes].sort((a, b) => {
   const aSegments = a.path.split('/');
   const bSegments = b.path.split('/');
   const maxLen = Math.max(aSegments.length, bSegments.length);
@@ -414,10 +481,8 @@ for (const route of sortedRoutes) {
         ? group.find((d) => d.errors.some((e: any) => e.statusName === mockResponseName)) || route
         : route;
 
-      /*
-       * Increment coverage for non-target duplicates sharing this path;
-       * handleMockResponse increments targetRoute.
-       */
+      // Increment coverage for non-target duplicates sharing this path;
+      // handleMockResponse increments targetRoute.
       for (const dup of group) {
         if (dup.operationId !== targetRoute.operationId) {
           const entry = coverage.get(dup.operationId);
@@ -462,10 +527,11 @@ server.use(errorHandler);
 /**
  * Starts the mock server on the configured port.
  */
-const instance = server.listen(PORT, () => {
+const instance = server.listen(PORT, HOST, () => {
   logger.info({
+    HOST,
     PORT,
-  }, `Server listening on port ${PORT}`);
+  }, `Server listening on ${HOST}:${PORT}`);
 });
 
 /**
