@@ -1,6 +1,6 @@
 {
   "name": "@amesio/oss-integration-api-mock",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "private": false,
   "description": "Mock server for the Amesio API",
   "license": "Apache-2.0",
