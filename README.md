@@ -19,38 +19,28 @@ a stand-in for the API, and it is not hardened to serve one.
 
 ## Run it
 
-With Node.js 20 or later, without installing anything:
+It is on no package registry: run it from a clone of this repository, at the
+release tag that matches the API version you test against. With Node.js 20 or
+later:
 
 ```bash
-npx @amesio/oss-integration-api-mock
+git clone --depth 1 --branch v1.0.5 https://github.com/amesio/amesio-api-mock.git
+cd amesio-api-mock
+npm install
+npm start   # builds dist/index.js, then listens on http://127.0.0.1:3003
 curl http://127.0.0.1:3003/v1/auth/whoami
 ```
 
-As a development dependency of your project:
+In a GitHub Actions job, start it in the background before your tests and wait
+until it answers:
 
-```bash
-npm install --save-dev @amesio/oss-integration-api-mock
-npx amesio-api-mock
-```
-
-The package installs one command, `amesio-api-mock`. In a `package.json`
-script, run it before your tests, for example with
-[start-server-and-test](https://github.com/bahmutov/start-server-and-test):
-
-```json
-{
-  "scripts": {
-    "mock": "amesio-api-mock",
-    "test:integration": "start-server-and-test mock http://127.0.0.1:3003/_coverage test"
-  }
-}
-```
-
-From this repository:
-
-```bash
-npm install
-npm start
+```yaml
+- name: Start the Amesio API mock
+  run: |
+    git clone --depth 1 --branch v1.0.5 https://github.com/amesio/amesio-api-mock.git "$RUNNER_TEMP/amesio-api-mock"
+    npm --prefix "$RUNNER_TEMP/amesio-api-mock" install --no-audit --no-fund
+    npm --prefix "$RUNNER_TEMP/amesio-api-mock" start &
+    for attempt in $(seq 30); do curl -sf http://127.0.0.1:3003/_coverage > /dev/null && break; sleep 1; done
 ```
 
 In Docker (the image listens on every interface inside the container, so

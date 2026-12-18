@@ -1,7 +1,7 @@
 {
   "name": "@amesio/oss-integration-api-mock",
-  "version": "1.0.4",
-  "private": false,
+  "version": "1.0.5",
+  "private": true,
   "description": "Mock server for the Amesio API",
   "license": "Apache-2.0",
   "homepage": "https://amesio.com/business/docs/sdks/api-mock",
@@ -19,18 +19,11 @@
   },
   "type": "module",
   "sideEffects": false,
-  "bin": {
-    "amesio-api-mock": "dist/index.js"
-  },
-  "files": [
-    "dist"
-  ],
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "build": "esbuild index.ts --platform=node --format=esm --target=node20 --outfile=dist/index.js",
-    "prepack": "npm run build",
     "prestart": "npm run build",
     "start": "node dist/index.js"
   },
