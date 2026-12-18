@@ -4,7 +4,7 @@
 # Copyright (c) Amesio <support@amesio.com>
 #
 
-FROM node:24-alpine
+FROM node:26-alpine
 
 WORKDIR /app
 
@@ -14,10 +14,12 @@ RUN npm install
 
 COPY index.ts ./
 
+RUN npm run build
+
 # The server binds loopback unless told otherwise; in the container that would
 # make the published port unreachable.
 ENV MOCK_SERVER_HOST=0.0.0.0
 
 EXPOSE 3003
 
-CMD ["npm", "start"]
+CMD ["node", "dist/index.js"]

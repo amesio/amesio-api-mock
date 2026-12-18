@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 /*
  * Copyright (c) Amesio <support@amesio.com>
  */
@@ -15,7 +16,6 @@ import express, {
   type ErrorRequestHandler,
 } from 'express';
 import compression from 'compression';
-import bodyParser from 'body-parser';
 import cors from 'cors';
 import { pino } from 'pino';
 
@@ -37,7 +37,7 @@ type MockErrorResponse = {
  */
 type MockRoute = {
   operationId: string;
-  method: 'post' | 'get';
+  method: 'delete' | 'patch' | 'post' | 'get' | 'put';
   path: string;
   errors: MockErrorResponse[];
   success: {
@@ -84,6 +84,116 @@ const MOCK_RESPONSE_HEADER = 'X-Mock-Response-Name';
  * Generated mock route definitions from the API specification.
  */
 const routes: MockRoute[] = [
+  {
+    operationId: 'client.v1.apps.cancelAddedEvent',
+    method: 'delete',
+    path: '/v1/apps/added-events/:externalRef',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "isCancelled": true
+},
+    },
+  },
+  {
+    operationId: 'client.v1.apps.updateAddedEvent',
+    method: 'patch',
+    path: '/v1/apps/added-events/:externalRef',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "calendarId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "eventId": "e5f6a7b8-c9d0-4e1f-8a2b-4c5d6e7f8a9b",
+  "externalRef": "reservation-8841"
+},
+    },
+  },
   {
     operationId: 'client.v1.events.createEvent',
     method: 'post',
@@ -222,6 +332,380 @@ const routes: MockRoute[] = [
     },
   },
   {
+    operationId: 'client.v1.finance.getWorkspaceInvoiceSummary',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/invoice-summaries/:invoiceId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "invoice_summary",
+  "invoiceId": "c3d4e5f6-a7b8-4901-bcde-f12345678901",
+  "number": "INV-2025-0042",
+  "amount": 12000,
+  "currency": "EUR",
+  "amountScale": 2,
+  "status": "paid",
+  "issuedAt": 1740585600000,
+  "createdAt": 1740585600000,
+  "updatedAt": 1740585600000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.finance.listWorkspaceInvoiceSummaries',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/invoice-summaries',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "kind": "invoice_summary",
+      "invoiceId": "c3d4e5f6-a7b8-4901-bcde-f12345678901",
+      "number": "INV-2025-0042",
+      "amount": 12000,
+      "currency": "EUR",
+      "amountScale": 2,
+      "status": "paid",
+      "issuedAt": 1740585600000,
+      "createdAt": 1740585600000,
+      "updatedAt": 1740585600000
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.finance.listWorkspacePayments',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/payments',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "kind": "payment",
+      "paymentId": "b2d9f3a1-7c04-4e8b-a12d-9e3f5c6d7e8f",
+      "eventId": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "amount": 29.99,
+      "currency": "EUR",
+      "status": "paid",
+      "createdAt": 605660400000
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.staff.listStaffTimeOff',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/staff/time-off',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "kind": "staff-time-off",
+      "id": "1765324800000_a1b2c3d4",
+      "externalRef": "personio-8841",
+      "staffId": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+      "startAt": "2026-12-10T00:00:00.000Z",
+      "endAt": "2026-12-12T00:00:00.000Z",
+      "createdAt": 1764579600000,
+      "updatedAt": 1764579600000
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.staff.removeStaffTimeOff',
+    method: 'delete',
+    path: '/v1/workspaces/:workspaceId/staff/:memberId/time-off/:externalRef',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "externalRef": "personio-8841"
+},
+    },
+  },
+  {
+    operationId: 'client.v1.staff.upsertStaffTimeOff',
+    method: 'put',
+    path: '/v1/workspaces/:workspaceId/staff/:memberId/time-off/:externalRef',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "staff-time-off",
+  "id": "1765324800000_a1b2c3d4",
+  "externalRef": "personio-8841",
+  "staffId": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+  "startAt": "2026-12-10T00:00:00.000Z",
+  "endAt": "2026-12-12T00:00:00.000Z",
+  "createdAt": 1764579600000,
+  "updatedAt": 1764579600000
+},
+    },
+  },
+  {
     operationId: 'client.v1.users.whoAmI',
     method: 'get',
     path: '/v1/auth/whoami',
@@ -295,6 +779,1921 @@ const routes: MockRoute[] = [
     "decidedAt": null,
     "previewUrl": null
   }
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.createWebhookSubscription',
+    method: 'post',
+    path: '/v1/integrations/webhooks',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "webhook",
+  "id": "w1x2y3z4-a5b6-7890-cdef-ab1234567890",
+  "url": "https://example.com",
+  "eventTypes": [
+    "test-eventTypes"
+  ],
+  "secret": "whsec_3f9a0c1d2e4b5a6978c0d1e2f3a4b5c6d7e8f9a0b1c2d3e4"
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.deleteWebhookSubscription',
+    method: 'delete',
+    path: '/v1/integrations/webhooks/:webhookId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.getWebhookSubscription',
+    method: 'get',
+    path: '/v1/integrations/webhooks/:webhookId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "webhook",
+  "id": "f1e2d3c4-b5a6-4978-8c1d-2e3f4a5b6c7d",
+  "url": "https://example.com/webhooks/amesio",
+  "eventTypes": [
+    "booking.created",
+    "booking.state-changed"
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.listWebhookDeliveries',
+    method: 'get',
+    path: '/v1/integrations/webhooks/:webhookId/deliveries',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "kind": "webhook-delivery",
+      "id": "a1b2c3d4-e5f6-4789-8a1b-2c3d4e5f6a7b",
+      "webhookId": "f1e2d3c4-b5a6-4978-8c1d-2e3f4a5b6c7d",
+      "eventType": "booking.created",
+      "status": "delivered",
+      "responseCode": 200,
+      "attemptedAt": 1097013600000
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.listWebhookSubscriptions',
+    method: 'get',
+    path: '/v1/integrations/webhooks',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "kind": "webhook",
+      "id": "f1e2d3c4-b5a6-4978-8c1d-2e3f4a5b6c7d",
+      "state": "active",
+      "url": "https://example.com/webhooks/amesio",
+      "eventTypes": [
+        "event.created",
+        "event.updated"
+      ]
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.replayWebhookDelivery',
+    method: 'post',
+    path: '/v1/integrations/webhooks/:webhookId/deliveries/:deliveryId/replay',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "7c9e1a3b-5d7f-4b2d-9f1a-4c6e8a0c2e4f",
+  "webhookId": "f1e2d3c4-b5a6-4978-8c1d-2e3f4a5b6c7d",
+  "eventType": "booking.created",
+  "status": "delivered",
+  "responseCode": 200,
+  "replayOf": "3b5d7f9a-1c2e-4a6b-8d0f-2e4a6c8e0a1b"
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.rotateWebhookSecret',
+    method: 'post',
+    path: '/v1/integrations/webhooks/:webhookId/rotate-secret',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "webhook-secret",
+  "id": "f1e2d3c4-b5a6-4978-8c1d-2e3f4a5b6c7d",
+  "secret": "whsec_a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6"
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.testWebhookSubscription',
+    method: 'post',
+    path: '/v1/integrations/webhooks/:webhookId/test',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "webhook-delivery",
+  "id": "a1b2c3d4-e5f6-4789-8a1b-2c3d4e5f6a7b",
+  "webhookId": "f1e2d3c4-b5a6-4978-8c1d-2e3f4a5b6c7d",
+  "eventType": "webhook.test",
+  "status": "delivered",
+  "responseCode": 200
+},
+    },
+  },
+  {
+    operationId: 'client.v1.webhooks.updateWebhookSubscription',
+    method: 'patch',
+    path: '/v1/integrations/webhooks/:webhookId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "webhook",
+  "id": "f1e2d3c4-b5a6-4978-8c1d-2e3f4a5b6c7d",
+  "url": "https://example.com/webhooks/amesio",
+  "eventTypes": [
+    "booking.created",
+    "booking.state-changed"
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.approveBooking',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId/approve',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "calendarId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "state": "confirmed",
+  "updatedAt": 1743501600000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.archiveClient',
+    method: 'delete',
+    path: '/v1/workspaces/:workspaceId/clients/:clientId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+  "name": "Test Name",
+  "email": "test@example.com",
+  "phone": "test-phone",
+  "tags": [
+    "test-tags"
+  ],
+  "internalNotes": "test-internalNotes",
+  "bookingCount": 1,
+  "lastBookingAt": 1,
+  "totalSpent": 1,
+  "currency": "test-currency",
+  "archivedAt": 1
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.cancelWorkspaceBooking',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId/cancel',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "calendarId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "startAt": 1762074000000,
+  "endAt": 1762077600000,
+  "state": "confirmed",
+  "updatedAt": 1762070400000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.checkInBooking',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId/check-in',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "bookingId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "state": "active",
+  "checkedInAt": 1735689600000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.createWorkspaceBooking',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/bookings',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "calendarId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "startAt": 1762074000000,
+  "endAt": 1762077600000,
+  "state": "confirmed",
+  "updatedAt": 1762070400000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.createWorkspaceClient',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/clients',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+  "name": "Jane Cooper"
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.getWorkspace',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "title": "Acme Wellness Studio",
+  "organizationId": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "embedId": "embed_a1b2c3d4",
+  "calendarId": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+  "createdAt": 1742041800000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.listServiceTypes',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/service-types',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "id": "f6a7b8c9-d0e1-4f2a-9b3c-5d6e7f8a9b0c",
+      "name": "60-minute consultation",
+      "durationMinutes": 60,
+      "isActive": true
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.listWorkspaceBookings',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/bookings',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "kind": "booking",
+      "id": "a1b2c3d4-e5f6-4890-abcd-ef1234567890",
+      "calendarId": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+      "title": "Studio session",
+      "startAt": 1740585600000,
+      "endAt": 1740589200000,
+      "state": "confirmed",
+      "involvedEntityIds": [
+        "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b"
+      ],
+      "createdByEntityId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+      "metadata": {}
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.listWorkspaceClientBookings',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/clients/:clientId/bookings',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "bookingId": "d4e5f6a7-b8c9-4d0e-8f1a-2b3c4d5e6f70",
+      "startAt": 1735689600000,
+      "status": "confirmed"
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.listWorkspaceClients',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/clients',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "clientId": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+      "name": "Jane Cooper",
+      "email": "jane.cooper@example.com",
+      "phone": "test-phone",
+      "tags": [
+        "test-tags"
+      ],
+      "bookingCount": 1,
+      "lastBookingAt": 1,
+      "totalSpent": 1,
+      "currency": "test-currency"
+    }
+  ],
+  "nextCursor": "test-nextCursor"
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.listWorkspaceSlots',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/slots',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "startAt": 1764666000000,
+      "endAt": 1764668700000,
+      "staffIds": [
+        "d4e5f6a7-b8c9-4d0e-9f1a-3b4c5d6e7f8a"
+      ]
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.listWorkspaceStaff',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/staff',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "items": [
+    {
+      "userId": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+      "name": "Jane Cooper",
+      "role": "staff",
+      "email": "test@example.com",
+      "phone": "test-phone",
+      "title": "Test Title",
+      "permissions": [
+        "test-permissions"
+      ],
+      "services": [
+        "test-services"
+      ],
+      "nextShift": 1,
+      "calendarId": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+      "timezone": "Europe/Rome"
+    }
+  ]
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.markNoShow',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId/no-show',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "userId": "c7a1e9b2-34f0-4d8a-b5c6-1e2f3a4b5c6d",
+  "markedAt": "2025-04-01T10:30:00.000Z",
+  "waived": false,
+  "createdAt": 1743498000000,
+  "updatedAt": 1743501600000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.readBookingTimeline',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId/timeline',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "client": {
+    "partyId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+    "userId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+    "name": "Test Name",
+    "email": "test@example.com"
+  },
+  "conferenceLink": "https://example.com",
+  "entries": [
+    {
+      "at": 1,
+      "kind": "state",
+      "actorId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+      "actorName": "test-actorName",
+      "summary": "test-summary",
+      "amount": 1,
+      "currency": "test-currency"
+    }
+  ],
+  "payment": {
+    "method": "test-method",
+    "cardBrand": "visa",
+    "cardLast4": "4242",
+    "provider": "test-provider",
+    "status": "test-status",
+    "amount": 1,
+    "currency": "test-currency",
+    "chargedAt": 1
+  }
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.readServiceType',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/service-types/:serviceTypeId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+  "name": "Test Name",
+  "durationMinutes": 1,
+  "isActive": false,
+  "categoryId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+  "deletedAt": 1
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.readWorkspaceBooking',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "kind": "booking",
+  "id": "a1b2c3d4-e5f6-4890-abcd-ef1234567890",
+  "calendarId": "f47ac10b-58cc-4372-a567-0e02b2c3d479",
+  "title": "Studio session",
+  "startAt": 1740585600000,
+  "endAt": 1740589200000,
+  "state": "confirmed",
+  "involvedEntityIds": [
+    "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b"
+  ],
+  "createdByEntityId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+  "metadata": {}
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.readWorkspaceClient',
+    method: 'get',
+    path: '/v1/workspaces/:workspaceId/clients/:clientId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+  "name": "Jane Cooper",
+  "tags": [
+    "test-tags"
+  ],
+  "internalNotes": "test-internalNotes",
+  "userId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+  "bookingCount": 1,
+  "lastBookingAt": 1,
+  "totalSpent": 1,
+  "currency": "test-currency",
+  "archivedAt": 1
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.rejectBooking',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId/reject',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "calendarId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "state": "cancelled",
+  "updatedAt": 1743501600000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.rescheduleBooking',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/bookings/:bookingId/reschedule',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "b2c3d4e5-f6a7-4b8c-9d0e-1f2a3b4c5d6e",
+  "calendarId": "a1b2c3d4-e5f6-4a7b-8c9d-0e1f2a3b4c5d",
+  "startAt": 1762074000000,
+  "endAt": 1762077600000,
+  "state": "confirmed",
+  "updatedAt": 1762070400000
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.updateClient',
+    method: 'patch',
+    path: '/v1/workspaces/:workspaceId/clients/:clientId',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "id": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+  "name": "Test Name",
+  "email": "test@example.com",
+  "phone": "test-phone",
+  "tags": [
+    "test-tags"
+  ],
+  "internalNotes": "test-internalNotes",
+  "bookingCount": 1,
+  "lastBookingAt": 1,
+  "totalSpent": 1,
+  "currency": "test-currency",
+  "archivedAt": 1
+},
+    },
+  },
+  {
+    operationId: 'client.v1.workspaces.upsertWorkspaceClient',
+    method: 'post',
+    path: '/v1/workspaces/:workspaceId/clients/upsert',
+    errors: [
+      {
+        statusCode: 400,
+        statusName: 'BadRequest',
+        body: {
+  "kind": "error",
+  "code": "BadRequest"
+},
+      },
+      {
+        statusCode: 401,
+        statusName: 'Unauthorized',
+        body: {
+  "kind": "error",
+  "code": "Unauthorized"
+},
+      },
+      {
+        statusCode: 403,
+        statusName: 'Forbidden',
+        body: {
+  "kind": "error",
+  "code": "Forbidden"
+},
+      },
+      {
+        statusCode: 404,
+        statusName: 'NotFound',
+        body: {
+  "kind": "error",
+  "code": "NotFound"
+},
+      },
+      {
+        statusCode: 500,
+        statusName: 'InternalServerError',
+        body: {
+  "kind": "error",
+  "code": "InternalServerError"
+},
+      },
+    ],
+    success: {
+      statusCode: 200,
+      statusName: 'OK',
+      body: {
+  "isCreated": false,
+  "id": "c3d4e5f6-a7b8-4c9d-8e0f-2a3b4c5d6e7f",
+  "name": "Jane Cooper",
+  "tags": [
+    "test-tags"
+  ],
+  "internalNotes": "test-internalNotes",
+  "userId": "a3f1c2d4-5678-4e9b-b012-3c4d5e6f7a8b",
+  "bookingCount": 1,
+  "lastBookingAt": 1,
+  "totalSpent": 1,
+  "currency": "test-currency",
+  "archivedAt": 1
 },
     },
   },
@@ -398,8 +2797,8 @@ const handleMockResponse = (route: MockRoute, req: Request, res: Response): void
 
 server.use(cors());
 server.use(compression());
-server.use(bodyParser.json());
-server.use(bodyParser.urlencoded({
+server.use(express.json());
+server.use(express.urlencoded({
   extended: true,
 }));
 server.use(logHandler);
@@ -502,9 +2901,10 @@ for (const route of sortedRoutes) {
 }
 
 /**
- * Catch-all handler for unmatched routes.
+ * Catch-all handler for unmatched routes. A middleware rather than
+ * `all('*')`, which Express 5's path syntax refuses.
  */
-server.all('*', (_req, res) => {
+server.use((_req, res) => {
   res.status(404);
   res.json({
     message: 'Resource not found',

@@ -1,8 +1,18 @@
 {
   "artifact": "public",
   "port": 3003,
-  "count": 3,
+  "count": 42,
   "routes": [
+    {
+      "operationId": "client.v1.apps.cancelAddedEvent",
+      "method": "DELETE",
+      "path": "/v1/apps/added-events/{externalRef}"
+    },
+    {
+      "operationId": "client.v1.apps.updateAddedEvent",
+      "method": "PATCH",
+      "path": "/v1/apps/added-events/{externalRef}"
+    },
     {
       "operationId": "client.v1.events.createEvent",
       "method": "POST",
@@ -14,9 +24,194 @@
       "path": "/v1/events/{eventId}/invites"
     },
     {
+      "operationId": "client.v1.finance.getWorkspaceInvoiceSummary",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/invoice-summaries/{invoiceId}"
+    },
+    {
+      "operationId": "client.v1.finance.listWorkspaceInvoiceSummaries",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/invoice-summaries"
+    },
+    {
+      "operationId": "client.v1.finance.listWorkspacePayments",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/payments"
+    },
+    {
+      "operationId": "client.v1.staff.listStaffTimeOff",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/staff/time-off"
+    },
+    {
+      "operationId": "client.v1.staff.removeStaffTimeOff",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspaceId}/staff/{memberId}/time-off/{externalRef}"
+    },
+    {
+      "operationId": "client.v1.staff.upsertStaffTimeOff",
+      "method": "PUT",
+      "path": "/v1/workspaces/{workspaceId}/staff/{memberId}/time-off/{externalRef}"
+    },
+    {
       "operationId": "client.v1.users.whoAmI",
       "method": "GET",
       "path": "/v1/auth/whoami"
+    },
+    {
+      "operationId": "client.v1.webhooks.createWebhookSubscription",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks"
+    },
+    {
+      "operationId": "client.v1.webhooks.deleteWebhookSubscription",
+      "method": "DELETE",
+      "path": "/v1/integrations/webhooks/{webhookId}"
+    },
+    {
+      "operationId": "client.v1.webhooks.getWebhookSubscription",
+      "method": "GET",
+      "path": "/v1/integrations/webhooks/{webhookId}"
+    },
+    {
+      "operationId": "client.v1.webhooks.listWebhookDeliveries",
+      "method": "GET",
+      "path": "/v1/integrations/webhooks/{webhookId}/deliveries"
+    },
+    {
+      "operationId": "client.v1.webhooks.listWebhookSubscriptions",
+      "method": "GET",
+      "path": "/v1/integrations/webhooks"
+    },
+    {
+      "operationId": "client.v1.webhooks.replayWebhookDelivery",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{webhookId}/deliveries/{deliveryId}/replay"
+    },
+    {
+      "operationId": "client.v1.webhooks.rotateWebhookSecret",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{webhookId}/rotate-secret"
+    },
+    {
+      "operationId": "client.v1.webhooks.testWebhookSubscription",
+      "method": "POST",
+      "path": "/v1/integrations/webhooks/{webhookId}/test"
+    },
+    {
+      "operationId": "client.v1.webhooks.updateWebhookSubscription",
+      "method": "PATCH",
+      "path": "/v1/integrations/webhooks/{webhookId}"
+    },
+    {
+      "operationId": "client.v1.workspaces.approveBooking",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}/approve"
+    },
+    {
+      "operationId": "client.v1.workspaces.archiveClient",
+      "method": "DELETE",
+      "path": "/v1/workspaces/{workspaceId}/clients/{clientId}"
+    },
+    {
+      "operationId": "client.v1.workspaces.cancelWorkspaceBooking",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}/cancel"
+    },
+    {
+      "operationId": "client.v1.workspaces.checkInBooking",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}/check-in"
+    },
+    {
+      "operationId": "client.v1.workspaces.createWorkspaceBooking",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/bookings"
+    },
+    {
+      "operationId": "client.v1.workspaces.createWorkspaceClient",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/clients"
+    },
+    {
+      "operationId": "client.v1.workspaces.getWorkspace",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}"
+    },
+    {
+      "operationId": "client.v1.workspaces.listServiceTypes",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/service-types"
+    },
+    {
+      "operationId": "client.v1.workspaces.listWorkspaceBookings",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/bookings"
+    },
+    {
+      "operationId": "client.v1.workspaces.listWorkspaceClientBookings",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/clients/{clientId}/bookings"
+    },
+    {
+      "operationId": "client.v1.workspaces.listWorkspaceClients",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/clients"
+    },
+    {
+      "operationId": "client.v1.workspaces.listWorkspaceSlots",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/slots"
+    },
+    {
+      "operationId": "client.v1.workspaces.listWorkspaceStaff",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/staff"
+    },
+    {
+      "operationId": "client.v1.workspaces.markNoShow",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}/no-show"
+    },
+    {
+      "operationId": "client.v1.workspaces.readBookingTimeline",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}/timeline"
+    },
+    {
+      "operationId": "client.v1.workspaces.readServiceType",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/service-types/{serviceTypeId}"
+    },
+    {
+      "operationId": "client.v1.workspaces.readWorkspaceBooking",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}"
+    },
+    {
+      "operationId": "client.v1.workspaces.readWorkspaceClient",
+      "method": "GET",
+      "path": "/v1/workspaces/{workspaceId}/clients/{clientId}"
+    },
+    {
+      "operationId": "client.v1.workspaces.rejectBooking",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}/reject"
+    },
+    {
+      "operationId": "client.v1.workspaces.rescheduleBooking",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/bookings/{bookingId}/reschedule"
+    },
+    {
+      "operationId": "client.v1.workspaces.updateClient",
+      "method": "PATCH",
+      "path": "/v1/workspaces/{workspaceId}/clients/{clientId}"
+    },
+    {
+      "operationId": "client.v1.workspaces.upsertWorkspaceClient",
+      "method": "POST",
+      "path": "/v1/workspaces/{workspaceId}/clients/upsert"
     }
   ]
 }
